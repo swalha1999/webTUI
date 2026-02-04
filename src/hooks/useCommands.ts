@@ -52,10 +52,10 @@ export default function useCommands() {
       case 'skills':
         lines.push({ text: 'Skills', color: 'var(--green)' })
         lines.push({ text: '' })
-        lines.push({ text: `Languages:  ${profile.skills.languages.join(', ')}`, color: 'var(--green)' })
-        lines.push({ text: `Frameworks: ${profile.skills.frameworks.join(', ')}`, color: 'var(--blue)' })
-        lines.push({ text: `Tools:      ${profile.skills.tools.join(', ')}`, color: 'var(--yellow)' })
-        lines.push({ text: `Platforms:  ${profile.skills.platforms.join(', ')}`, color: 'var(--cyan)' })
+        lines.push({ text: `Languages:  ${profile.skills.languages.map(s => s.name).join(', ')}`, color: 'var(--green)' })
+        lines.push({ text: `Frameworks: ${profile.skills.frameworks.map(s => s.name).join(', ')}`, color: 'var(--blue)' })
+        lines.push({ text: `Tools:      ${profile.skills.tools.map(s => s.name).join(', ')}`, color: 'var(--yellow)' })
+        lines.push({ text: `Platforms:  ${profile.skills.platforms.map(s => s.name).join(', ')}`, color: 'var(--cyan)' })
         break
 
       case 'projects':

@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from 'react'
 
-const PANEL_ORDER = ['about', 'links', 'skills', 'experience', 'projects', 'techstack']
+const PANEL_ORDER = ['about', 'links', 'experience', 'projects', 'skills']
 
 export default function useKeyboardNav() {
   const [focusedPanel, setFocusedPanel] = useState<string>('about')

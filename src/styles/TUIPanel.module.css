@@ -1,4 +1,5 @@
 .panel {
+  flex: none;
   border-bottom: 1px solid var(--border);
   position: relative;
   transition: background 0.2s ease;

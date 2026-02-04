@@ -6,10 +6,9 @@ import StartupScreen from './components/StartupScreen'
 import AsciiHeader from './components/panels/AsciiHeader'
 import AboutPanel from './components/panels/AboutPanel'
 import LinksPanel from './components/panels/LinksPanel'
-import SkillsPanel from './components/panels/SkillsPanel'
 import ExperiencePanel from './components/panels/ExperiencePanel'
 import ProjectsPanel from './components/panels/ProjectsPanel'
-import TechStackPanel from './components/panels/TechStackPanel'
+import SkillsPanel from './components/panels/SkillsPanel'
 import useKeyboardNav from './hooks/useKeyboardNav'
 import useCommands from './hooks/useCommands'
 
@@ -59,12 +58,11 @@ export default function App() {
             <AsciiHeader />
             <AboutPanel focused={focusedPanel === 'about'} onFocus={setFocusedPanel} />
             <LinksPanel focused={focusedPanel === 'links'} onFocus={setFocusedPanel} />
-            <SkillsPanel focused={focusedPanel === 'skills'} onFocus={setFocusedPanel} />
           </div>
           <div className={styles.main}>
             <ExperiencePanel focused={focusedPanel === 'experience'} onFocus={setFocusedPanel} />
             <ProjectsPanel focused={focusedPanel === 'projects'} onFocus={setFocusedPanel} />
-            <TechStackPanel focused={focusedPanel === 'techstack'} onFocus={setFocusedPanel} />
+            <SkillsPanel focused={focusedPanel === 'skills'} onFocus={setFocusedPanel} />
           </div>
         </div>
 
