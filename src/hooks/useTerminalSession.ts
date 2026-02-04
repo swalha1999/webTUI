@@ -6,29 +6,27 @@ export default function useTerminalSession() {
   const [currentInput, setCurrentInput] = useState('')
   const commandHistoryRef = useRef<string[]>([])
   const historyIndexRef = useRef(-1)
+  const cleanupRef = useRef<(() => void) | null>(null)
 
   const executeInTerminal = useCallback((cmd: string) => {
     commandHistoryRef.current.push(cmd)
     historyIndexRef.current = commandHistoryRef.current.length
 
+    if (cleanupRef.current) {
+      cleanupRef.current()
+      cleanupRef.current = null
+    }
+
     const result = processCommand(cmd)
-
-    if (result.action === 'clear') {
-      setScrollback([])
-      return
-    }
-
-    if (result.action === 'open' && result.url) {
-      if (cmd.toLowerCase().startsWith('sudo')) {
-        setTimeout(() => window.open(result.url), 1500)
-      } else {
-        window.open(result.url)
-      }
-    }
-
     const promptLine: OutputLine = { text: `swalha@web:~$ ${cmd}`, color: 'var(--green)' }
 
-    setScrollback(prev => [...prev, promptLine, ...result.lines, { text: '' }])
+    if (result.run) {
+      setScrollback(prev => [...prev, promptLine, ...result.lines])
+      const cleanup = result.run(setScrollback)
+      if (cleanup) cleanupRef.current = cleanup
+    } else {
+      setScrollback(prev => [...prev, promptLine, ...result.lines, { text: '' }])
+    }
   }, [])
 
   const historyUp = useCallback(() => {
