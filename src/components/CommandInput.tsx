@@ -1,4 +1,4 @@
-import { useState, useRef, useCallback, type KeyboardEvent } from 'react'
+import { useState, useRef, useCallback, useEffect, type KeyboardEvent } from 'react'
 import styles from '../styles/layout.module.css'
 
 interface CommandInputProps {
@@ -35,6 +35,14 @@ export default function CommandInput({ onCommand, inputRef }: CommandInputProps)
     }
   }, [value, onCommand])
 
+  useEffect(() => {
+    inputRef.current?.focus()
+  }, [inputRef])
+
+  const handleBlur = useCallback(() => {
+    setTimeout(() => inputRef.current?.focus(), 0)
+  }, [inputRef])
+
   return (
     <div className={styles.bottomBar}>
       <span className={styles.prompt}>{'>'}</span>
@@ -44,15 +52,13 @@ export default function CommandInput({ onCommand, inputRef }: CommandInputProps)
         value={value}
         onChange={e => setValue(e.target.value)}
         onKeyDown={handleKeyDown}
+        onBlur={handleBlur}
         placeholder="Type a command... (help for list)"
         spellCheck={false}
         autoComplete="off"
+        autoFocus
       />
       <div className={styles.hints}>
-        <span className={styles.hint}>
-          <span className={styles.hintKey}>/</span>
-          focus
-        </span>
         <span className={styles.hint}>
           <span className={styles.hintKey}>Tab</span>
           navigate

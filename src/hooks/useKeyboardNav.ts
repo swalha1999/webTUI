@@ -26,11 +26,6 @@ export default function useKeyboardNav() {
       })
     }
 
-    if (e.key === '/' || (e.key === 'k' && (e.metaKey || e.ctrlKey))) {
-      e.preventDefault()
-      const input = document.querySelector('input')
-      input?.focus()
-    }
   }, [])
 
   useEffect(() => {

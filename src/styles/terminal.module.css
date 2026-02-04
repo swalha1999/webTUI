@@ -1,0 +1,50 @@
+.terminalWindow {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  overflow: hidden;
+}
+
+.body {
+  flex: 1;
+  background: var(--bg);
+  padding: 12px 16px;
+  overflow-y: auto;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.scrollbackLine {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.promptLine {
+  display: flex;
+  align-items: center;
+}
+
+.promptText {
+  color: var(--green);
+  white-space: pre;
+}
+
+.inputText {
+  color: var(--text);
+  white-space: pre;
+}
+
+.cursor {
+  display: inline-block;
+  width: 8px;
+  height: 15px;
+  background: var(--green);
+  animation: blink 1s step-end infinite;
+  vertical-align: text-bottom;
+}
+
+.hiddenInput {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
