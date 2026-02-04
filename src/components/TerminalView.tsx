@@ -1,4 +1,4 @@
-import { useRef, useEffect, type KeyboardEvent } from 'react'
+import { useRef, useEffect, useState, type KeyboardEvent } from 'react'
 import styles from '../styles/terminal.module.css'
 import type { OutputLine } from '../hooks/useCommands'
 
@@ -25,6 +25,16 @@ export default function TerminalView({
 }: TerminalViewProps) {
   const bodyRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
+  const [cursorPos, setCursorPos] = useState(currentInput.length)
+
+  useEffect(() => {
+    setCursorPos(currentInput.length)
+  }, [currentInput])
+
+  const syncCursor = () => {
+    const pos = inputRef.current?.selectionStart
+    if (pos != null) setCursorPos(pos)
+  }
 
   useEffect(() => {
     if (bodyRef.current) {
@@ -62,6 +72,7 @@ export default function TerminalView({
       e.preventDefault()
       onHistoryDown()
     }
+    requestAnimationFrame(syncCursor)
   }
 
   return (
@@ -81,15 +92,16 @@ export default function TerminalView({
           <>
             <div className={styles.promptLine}>
               <span className={styles.promptText}>swalha@web:~$ </span>
-              <span className={styles.inputText}>{currentInput}</span>
-              <span className={styles.cursor} />
+              <span className={styles.inputText}>{currentInput.slice(0, cursorPos)}</span>
+              <span className={styles.cursor}>{currentInput[cursorPos] ?? ' '}</span>
+              <span className={styles.inputText}>{currentInput.slice(cursorPos + 1)}</span>
             </div>
 
             <input
               ref={inputRef}
               className={styles.hiddenInput}
               value={currentInput}
-              onChange={e => setCurrentInput(e.target.value)}
+              onChange={e => { setCurrentInput(e.target.value); requestAnimationFrame(syncCursor) }}
               onKeyDown={handleKeyDown}
               spellCheck={false}
               autoComplete="off"

@@ -14,7 +14,8 @@ export interface CommandResult {
 }
 
 export function processCommand(input: string): CommandResult {
-  const [cmd, ...args] = input.toLowerCase().split(' ')
+  const [rawCmd, ...args] = input.split(' ')
+  const cmd = rawCmd.toLowerCase()
   const handler = commands[cmd]
 
   if (!handler) {

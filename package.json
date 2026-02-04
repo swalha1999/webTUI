@@ -9,6 +9,7 @@
     "preview": "vite preview"
   },
   "devDependencies": {
+    "@types/figlet": "^1.7.0",
     "@types/react": "^19.2.11",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^5.1.3",
@@ -16,6 +17,7 @@
     "vite": "^7.2.4"
   },
   "dependencies": {
+    "figlet": "^1.10.0",
     "react": "^19.2.4",
     "react-dom": "^19.2.4"
   }

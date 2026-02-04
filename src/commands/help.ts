@@ -14,6 +14,7 @@ export default function help(): CommandResult {
     { text: '  repo        Open GitHub' },
     { text: '  theme       Toggle theme colors' },
     { text: '  countdown   Countdown timer (e.g. countdown 10)' },
+    { text: '  figlet      ASCII art text (e.g. figlet hello)' },
     { text: '  clear       Clear terminal' },
     { text: '  help        Show this help' },
     { text: '' },

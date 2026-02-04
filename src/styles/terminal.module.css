@@ -36,15 +36,17 @@
 
 .cursor {
   display: inline-block;
-  width: 8px;
-  height: 15px;
   background: var(--green);
+  color: var(--bg);
   animation: blink 1s step-end infinite;
-  vertical-align: text-bottom;
+  white-space: pre;
+  min-width: 8px;
 }
 
 .hiddenInput {
-  position: absolute;
+  position: fixed;
+  top: 0;
+  left: 0;
   opacity: 0;
   pointer-events: none;
 }

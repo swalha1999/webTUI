@@ -11,6 +11,7 @@ import repo from './repo'
 import clear from './clear'
 import sudo from './sudo'
 import countdown from './countdown'
+import figlet from './figlet'
 
 type CommandHandler = (args: string[]) => CommandResult
 
@@ -28,6 +29,7 @@ const commands: Record<string, CommandHandler> = {
   clear,
   sudo,
   countdown,
+  figlet,
 }
 
 export default commands
