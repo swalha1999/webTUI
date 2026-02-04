@@ -12,6 +12,7 @@ import clear from './clear'
 import sudo from './sudo'
 import countdown from './countdown'
 import figlet from './figlet'
+import ssh from './ssh'
 
 type CommandHandler = (args: string[]) => CommandResult
 
@@ -30,6 +31,7 @@ const commands: Record<string, CommandHandler> = {
   sudo,
   countdown,
   figlet,
+  ssh,
 }
 
 export default commands

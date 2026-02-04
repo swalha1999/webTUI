@@ -1,0 +1,46 @@
+.ssh-terminal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: #0a0a0a;
+  display: flex;
+  flex-direction: column;
+}
+
+.ssh-terminal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.4rem 1rem;
+  background: #111;
+  color: var(--green, #00ff41);
+  font-family: 'Fira Code', 'Cascadia Code', 'JetBrains Mono', monospace;
+  font-size: 0.85rem;
+  border-bottom: 1px solid #222;
+}
+
+.ssh-terminal-close {
+  background: none;
+  border: 1px solid #333;
+  color: var(--red, #ff5555);
+  font-family: inherit;
+  font-size: 0.8rem;
+  padding: 0.2rem 0.6rem;
+  cursor: pointer;
+  border-radius: 3px;
+}
+
+.ssh-terminal-close:hover {
+  background: #1a1a1a;
+  border-color: var(--red, #ff5555);
+}
+
+.ssh-terminal-container {
+  flex: 1;
+  overflow: hidden;
+}
+
+.ssh-terminal-container .xterm {
+  height: 100%;
+  padding: 0.5rem;
+}

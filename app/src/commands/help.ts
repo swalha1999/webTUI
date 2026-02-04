@@ -15,6 +15,7 @@ export default function help(): CommandResult {
     { text: '  theme       Toggle theme colors' },
     { text: '  countdown   Countdown timer (e.g. countdown 10)' },
     { text: '  figlet      ASCII art text (e.g. figlet hello)' },
+    { text: '  ssh         SSH client (e.g. ssh user@host [-p port] [-i key])' },
     { text: '  clear       Clear terminal' },
     { text: '  help        Show this help' },
     { text: '' },

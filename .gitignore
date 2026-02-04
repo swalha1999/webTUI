@@ -22,3 +22,12 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Go
+server/ssh-proxy
+
+# Claude
+.claude/
+PLAN.md
+terminalMe/
+package-lock.json
