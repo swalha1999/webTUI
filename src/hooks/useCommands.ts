@@ -10,7 +10,7 @@ export type ScrollbackUpdater = (fn: (prev: OutputLine[]) => OutputLine[]) => vo
 
 export interface CommandResult {
   lines: OutputLine[]
-  run?: (update: ScrollbackUpdater) => (() => void) | void
+  run?: (update: ScrollbackUpdater, done: () => void) => (() => void) | void
 }
 
 export function processCommand(input: string): CommandResult {
@@ -41,7 +41,7 @@ export default function useCommands() {
   const executeCommand = useCallback((input: string) => {
     const result = processCommand(input)
     if (result.run) {
-      result.run(setOutput)
+      result.run(setOutput, () => {})
     }
     setOutput(result.lines)
     setShowOutput(true)

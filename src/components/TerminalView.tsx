@@ -9,6 +9,8 @@ interface TerminalViewProps {
   onSubmit: (cmd: string) => void
   onHistoryUp: () => void
   onHistoryDown: () => void
+  busy?: boolean
+  onCancel?: () => void
 }
 
 export default function TerminalView({
@@ -18,6 +20,8 @@ export default function TerminalView({
   onSubmit,
   onHistoryUp,
   onHistoryDown,
+  busy = false,
+  onCancel,
 }: TerminalViewProps) {
   const bodyRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
@@ -29,8 +33,19 @@ export default function TerminalView({
   }, [scrollback])
 
   useEffect(() => {
-    inputRef.current?.focus()
-  }, [])
+    if (!busy) inputRef.current?.focus()
+  }, [busy])
+
+  useEffect(() => {
+    const handleCtrlC = (e: globalThis.KeyboardEvent) => {
+      if (e.key === 'c' && e.ctrlKey && busy && onCancel) {
+        e.preventDefault()
+        onCancel()
+      }
+    }
+    window.addEventListener('keydown', handleCtrlC)
+    return () => window.removeEventListener('keydown', handleCtrlC)
+  }, [busy, onCancel])
 
   const handleBodyClick = () => {
     inputRef.current?.focus()
@@ -62,21 +77,25 @@ export default function TerminalView({
           </div>
         ))}
 
-        <div className={styles.promptLine}>
-          <span className={styles.promptText}>swalha@web:~$ </span>
-          <span className={styles.inputText}>{currentInput}</span>
-          <span className={styles.cursor} />
-        </div>
+        {!busy && (
+          <>
+            <div className={styles.promptLine}>
+              <span className={styles.promptText}>swalha@web:~$ </span>
+              <span className={styles.inputText}>{currentInput}</span>
+              <span className={styles.cursor} />
+            </div>
 
-        <input
-          ref={inputRef}
-          className={styles.hiddenInput}
-          value={currentInput}
-          onChange={e => setCurrentInput(e.target.value)}
-          onKeyDown={handleKeyDown}
-          spellCheck={false}
-          autoComplete="off"
-        />
+            <input
+              ref={inputRef}
+              className={styles.hiddenInput}
+              value={currentInput}
+              onChange={e => setCurrentInput(e.target.value)}
+              onKeyDown={handleKeyDown}
+              spellCheck={false}
+              autoComplete="off"
+            />
+          </>
+        )}
       </div>
     </div>
   )

@@ -53,6 +53,8 @@ export default function App() {
             onSubmit={terminal.executeInTerminal}
             onHistoryUp={terminal.historyUp}
             onHistoryDown={terminal.historyDown}
+            busy={terminal.busy}
+            onCancel={terminal.cancel}
           />
         </div>
       ) : (

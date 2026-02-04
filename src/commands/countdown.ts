@@ -33,7 +33,7 @@ export default function countdown(args: string[]): CommandResult {
 
   return {
     lines: [timerLine(seconds, seconds)],
-    run(update: ScrollbackUpdater) {
+    run(update: ScrollbackUpdater, done: () => void) {
       let remaining = seconds
 
       const interval = setInterval(() => {
@@ -49,6 +49,7 @@ export default function countdown(args: string[]): CommandResult {
             }
             return [...updated, { text: '' }]
           })
+          done()
           return
         }
 
